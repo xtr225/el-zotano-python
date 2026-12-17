@@ -1,0 +1,22 @@
+[
+  {
+    "imagen": "/estaticos/img/sections/album/album-01.webp",
+    "titulo": "Diablada",
+    "texto": "La tradición toma las calles."
+  },
+  {
+    "imagen": "/estaticos/img/sections/album/album-02.webp",
+    "titulo": "Morenada",
+    "texto": "El encuentro de la música y el bordado."
+  },
+  {
+    "imagen": "/estaticos/img/sections/album/album-03.webp",
+    "titulo": "Kullawada",
+    "texto": "Color y movimiento en cada presentación."
+  },
+  {
+    "imagen": "/estaticos/img/sections/album/album-04.webp",
+    "titulo": "Detalles",
+    "texto": "Acabados que brillan en escena."
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "fecha_investigacion": "2026-12-11",
+  "alcance": "Seleccion de ocho expresiones presentes en la vida cultural o las celebraciones de la ciudad de Puno; no es un inventario exhaustivo ni atribuye origen exclusivo.",
+  "criterio_paletas": "Propuestas editoriales para distinguir las categorias de la web. No son colores oficiales de danzas, conjuntos ni fraternidades.",
+  "danzas": [
+    {
+      "slug": "diablada", "nombre": "Diablada Puneña", "subtitulo": "Máscaras y bordados de luz",
+      "resumen": "Máscaras expresivas y bordados brillantes acompañan su presencia en la Candelaria.",
+      "detalle": "La ficha de MINCETUR describe trajes bordados con oro, plata y pedrería, y máscaras con elementos de la cosmovisión andina y la religión católica. Sus conjuntos participan en las celebraciones de la ciudad de Puno.",
+      "paleta_nombre": "Granate · oro · carbón",
+      "inspiracion": "El granate aporta intensidad, el oro evoca el brillo del bordado y el carbón crea contraste.",
+      "paleta": {"principal": "#9E2438", "secundario": "#E8BA55", "detalle": "#201D24", "fondo": "#FCF1ED", "tinta": "#362128"},
+      "fuentes": [{"titulo": "MINCETUR · Diablada Puneña", "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13093"}]
+    },
+    {
+      "slug": "morenada", "nombre": "Morenada", "subtitulo": "Personajes y presencia escénica",
+      "resumen": "Morenos, reyes morenos y reyes caporales forman parte de sus comparsas.",
+      "detalle": "MINCETUR recoge las particularidades de la indumentaria y los desplazamientos de la Morenada puneña. La ficha de la Confraternidad Morenada Orkapata documenta su vínculo con la vida folclórica de Puno.",
+      "paleta_nombre": "Azul noche · plata · oro suave",
+      "inspiracion": "Azul profundo para una presencia solemne, con acentos metálicos que destacan los detalles.",
+      "paleta": {"principal": "#223B70", "secundario": "#C4CCD9", "detalle": "#CCA760", "fondo": "#EDF2FA", "tinta": "#1C2943"},
+      "fuentes": [{"titulo": "MINCETUR · Morenada Orkapata", "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12697"}]
+    },
+    {
+      "slug": "kullawada", "nombre": "Kullawada", "subtitulo": "Memoria del tejido",
+      "resumen": "Sus movimientos representan la labor de hilanderas y tejedores del mundo aimara.",
+      "detalle": "El material de Arte y Cultura del Ministerio de Educación relaciona la Kullawada con la actividad textil de los pueblos aimaras y su ejecución en la festividad de la Candelaria de Puno.",
+      "paleta_nombre": "Magenta · turquesa · marfil",
+      "inspiracion": "La combinación de magenta y turquesa propone un diálogo de colores como recurso gráfico inspirado en el tejido.",
+      "paleta": {"principal": "#9E2C76", "secundario": "#267979", "detalle": "#FFF3DE", "fondo": "#FBEFF7", "tinta": "#4A2542"},
+      "fuentes": [{"titulo": "MINEDU · Arte y Cultura, pregunta sobre Kullawada", "url": "https://evaluaciondocente.perueduca.pe/nombramiento2022/nombramientoexcepinstrumentos/pdfs_cuadernillos/C21-EBAA-11%20EBAA%20ARTE%20Y%20CULTURA.pdf#page=19"}]
+    },
+    {
+      "slug": "caporales", "nombre": "Caporales", "subtitulo": "Energía en movimiento",
+      "resumen": "Movimientos acrobáticos y vestuario vistoso dan carácter a sus presentaciones.",
+      "detalle": "Andina destaca la energía de sus movimientos y la ornamentación de su vestuario. El programa municipal de la Candelaria registra agrupaciones de Caporales de la ciudad de Puno.",
+      "paleta_nombre": "Violeta · cian · plata",
+      "inspiracion": "El violeta y el cian crean una combinación dinámica; la plata funciona como acento luminoso.",
+      "paleta": {"principal": "#5636A3", "secundario": "#53C3D5", "detalle": "#E2E8F0", "fondo": "#F2EEFC", "tinta": "#2C2247"},
+      "fuentes": [{"titulo": "Andina · Danzas de Puno", "url": "https://andina.pe/agencia/noticia-puno-conoce-por-es-capital-del-folclor-peruano-697835.aspx"}, {"titulo": "Municipalidad de Puno · Programa Candelaria 2024", "url": "https://www.munipuno.gob.pe/Candelaria2024/Prog_general_2024.pdf#page=22"}]
+    },
+    {
+      "slug": "sikuris", "nombre": "Sikuris", "subtitulo": "El sonido de la comunidad",
+      "resumen": "La interpretación colectiva del siku reúne música, movimiento y vida comunitaria.",
+      "detalle": "La Municipalidad de Puno documenta encuentros de conjuntos de sikuris en la plaza mayor de la ciudad. Andina describe el siku o zampoña y el acompañamiento del bombo en el desplazamiento de sus intérpretes.",
+      "paleta_nombre": "Verde bosque · ocre · caña",
+      "inspiracion": "Tonos de vegetación y caña como interpretación visual del entorno altiplánico y sus instrumentos.",
+      "paleta": {"principal": "#2D6651", "secundario": "#C29335", "detalle": "#F5E5C4", "fondo": "#EEF5EB", "tinta": "#233D31"},
+      "fuentes": [{"titulo": "Municipalidad de Puno · Encuentro de sikuris en la plaza mayor", "url": "https://www.gob.pe/institucion/munipuno/noticias/983371-la-plaza-mayor-de-puno-fue-testigo-del-iii-encuentro-de-sikuris-musica-y-danzas-originarias-mathapiwi-marka-pueblo-de-encuentro"}, {"titulo": "Andina · Danzas de Puno", "url": "https://andina.pe/agencia/noticia-puno-conoce-por-es-capital-del-folclor-peruano-697835.aspx"}]
+    },
+    {
+      "slug": "pandilla-punena", "nombre": "Pandilla Puneña", "subtitulo": "Elegancia de la ciudad",
+      "resumen": "Una danza de parejas ligada a la tradición mestiza urbana de Puno.",
+      "detalle": "El Ministerio de Cultura describe figuras elegantes guiadas por el bastonero y el acompañamiento de la estudiantina. Entre las prendas documentadas figuran mantones, polleras, blusas y pañuelos.",
+      "paleta_nombre": "Rosa antiguo · marfil · negro",
+      "inspiracion": "El rosa antiguo y el marfil crean un ambiente delicado; el negro aporta un contraste sobrio.",
+      "paleta": {"principal": "#8B3157", "secundario": "#FFF7EA", "detalle": "#25212A", "fondo": "#FFF7EA", "tinta": "#482A36"},
+      "fuentes": [{"titulo": "Ministerio de Cultura · Declaratoria de la Pandilla Puneña", "url": "https://transparencia.cultura.gob.pe/sites/default/files/transparencia/2012/08/resoluciones-del-viceministerio-de-patrimonio-cultural-e-industrias-culturales/2464.pdf"}]
+    },
+    {
+      "slug": "waca-waca", "nombre": "Waca Waca", "subtitulo": "Escena y celebración",
+      "resumen": "Personajes como el toro, el torero y las lecheras forman parte de su representación.",
+      "detalle": "Un informe del Ministerio de Cultura describe estos personajes de la danza. El programa de la Candelaria incluye al conjunto Waca Waca Alto Puno entre las agrupaciones participantes.",
+      "paleta_nombre": "Terracota · turquesa · trigo",
+      "inspiracion": "La terracota cálida se equilibra con el turquesa y pequeños acentos de amarillo trigo.",
+      "paleta": {"principal": "#A3451F", "secundario": "#23858C", "detalle": "#EBC462", "fondo": "#FFF2E7", "tinta": "#4F3025"},
+      "fuentes": [{"titulo": "Ministerio de Cultura · Informe RVM 046-2023", "url": "https://cdn.www.gob.pe/uploads/document/file/4102399/RVM%20000046-2023-VMPCIC-MC%20-%20INFORME.pdf.pdf?v=1675950792#page=5"}, {"titulo": "Municipalidad de Puno · Programa Candelaria 2024", "url": "https://www.munipuno.gob.pe/Candelaria2024/Prog_general_2024.pdf#page=22"}]
+    },
+    {
+      "slug": "tinkus", "nombre": "Tinkus", "subtitulo": "Encuentro en la Candelaria",
+      "resumen": "Forma parte del repertorio de conjuntos que participan en las celebraciones de Puno.",
+      "detalle": "El programa municipal de la Candelaria documenta la participación del Conjunto Folklórico Juventud Tinkus del Barrio Porteño. Esta ficha presenta su presencia local, sin atribuirle un origen exclusivo puneño.",
+      "paleta_nombre": "Rojo tierra · verde · amarillo sol",
+      "inspiracion": "Tres colores intensos y un fondo cálido para una categoría de fuerte presencia visual.",
+      "paleta": {"principal": "#AE3A2B", "secundario": "#487746", "detalle": "#F0C34E", "fondo": "#FCF2DD", "tinta": "#493224"},
+      "fuentes": [{"titulo": "Municipalidad de Puno · Programa Candelaria 2024", "url": "https://www.munipuno.gob.pe/Candelaria2024/Prog_general_2024.pdf#page=22"}]
+    }
+  ]
+}

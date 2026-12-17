@@ -1,0 +1,37 @@
+<section class="seccion">
+  <p><a href="/catalogo#referencias">← Volver al catálogo</a></p>
+  <p class="etiqueta">Para ti y tu agrupación</p>
+  <h1>Prepara tu cotización</h1>
+  <p>Una sola consulta para ti o tu agrupación. Puedes reunir hasta 12 modelos y revisar todo antes de continuar en WhatsApp.</p>
+  <nav class="progreso-consulta" aria-label="Pasos de la consulta"><a href="#modelos" data-paso="modelos">1. Tus modelos</a><a href="#titulo-evento" data-paso="evento">2. Tu presentación</a><a href="#titulo-entrega" data-paso="entrega">3. Coordinación</a></nav>
+  $errores
+  <div class="cotizacion-layout">
+  <form class="formulario formulario-grupo" id="formulario-cotizacion" action="/cotizar" method="post">
+    <section id="modelos" aria-labelledby="titulo-modelos"><h2 id="titulo-modelos">1. Tus modelos</h2>
+      <div id="lineas"><input type="hidden" name="lineas" value="$lineas">$error_lineas</div>
+      $modelos
+      <button type="submit" formaction="/cotizar/agregar#modelos" formnovalidate$agregar_desactivado>+ Añadir otro modelo</button>
+    </section>
+    <section class="datos-evento" aria-labelledby="titulo-evento"><h2 id="titulo-evento">2. Tu presentación</h2>
+      <div class="campos-dobles">
+        <p class="campo"><label for="servicio">Servicio <span aria-hidden="true">*</span></label><select id="servicio" name="servicio" required$atributos_servicio>$opciones_servicios</select>$error_servicio</p>
+        <p class="campo"><label for="fecha">Fecha del evento</label><input id="fecha" name="fecha" type="date" min="$minimo_fecha" value="$fecha"$fecha_obligatoria$atributos_fecha><small>Obligatoria para alquiler y confección.</small>$error_fecha</p>
+      </div>
+      <fieldset class="fechas-alquiler" id="fechas-alquiler"><legend>Fechas solicitadas para el alquiler</legend><p>Nos ayudan a consultar el período completo. Se coordinan con el negocio.</p><div class="campos-dobles">
+        <p class="campo"><label for="recojo">Fecha de recojo o entrega</label><input id="recojo" name="recojo" type="date" min="$minimo_fecha" value="$recojo"$alquiler_obligatorio$atributos_recojo>$error_recojo</p>
+        <p class="campo"><label for="devolucion">Fecha de devolución</label><input id="devolucion" name="devolucion" type="date" min="$minimo_fecha" value="$devolucion"$alquiler_obligatorio$atributos_devolucion>$error_devolucion</p>
+      </div></fieldset>
+      <p class="campo"><label for="agrupacion">Fraternidad, colegio o agrupación (opcional)</label><input id="agrupacion" name="agrupacion" type="text" maxlength="100" value="$agrupacion"$atributos_agrupacion>$error_agrupacion</p>
+    </section>
+    <section class="datos-evento" aria-labelledby="titulo-entrega"><h2 id="titulo-entrega">3. Coordinación y detalles</h2><div class="campos-dobles">
+      <p class="campo"><label for="ciudad">Ciudad del evento <span aria-hidden="true">*</span></label><input id="ciudad" name="ciudad" type="text" maxlength="80" required value="$ciudad" placeholder="Ej.: Puno o Juliaca"$atributos_ciudad>$error_ciudad</p>
+      <p class="campo"><label for="entrega">Modalidad <span aria-hidden="true">*</span></label><select id="entrega" name="entrega" required$atributos_entrega>$opciones_entrega</select>$error_entrega</p>
+    </div><p>La cobertura y el costo de una entrega se consultan con el negocio.</p>
+      <p class="campo"><label for="notas">Detalles adicionales (opcional)</label><textarea id="notas" name="notas" rows="4" maxlength="600" placeholder="Colores, accesorios y necesidades del grupo"$atributos_notas>$notas</textarea><small>Hasta 600 caracteres.</small>$error_notas</p>
+    </section>
+    <p>Los campos con * son obligatorios. La consulta permite confirmar precios y disponibilidad; no constituye una reserva. <a href="/como-alquilar">Conoce cómo coordinar tu pedido.</a></p>
+    <button class="boton" type="submit">Preparar mensaje</button><p class="ayuda-formulario"><a href="/asistente" data-abrir-chat>¿Tienes dudas? Pregunta al asistente.</a></p>
+  </form>
+  <aside class="resumen-consulta" aria-labelledby="titulo-resumen"><p class="etiqueta">Antes de continuar</p><h2 id="titulo-resumen">Tu consulta de un vistazo</h2>$resumen_lateral<p id="estado-resumen" role="status" aria-live="polite"></p><p class="nota-resumen">El precio, las piezas incluidas y la disponibilidad se confirman con el negocio.</p></aside>
+  </div>
+</section>

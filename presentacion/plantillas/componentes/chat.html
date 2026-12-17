@@ -1,0 +1,8 @@
+<a class="asistente-lanzador" href="/asistente" data-abrir-chat aria-haspopup="dialog" aria-controls="chat-dialog"><span aria-hidden="true">✦</span> ¿Te ayudo?</a>
+<dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-titulo" data-referencia="$referencia">
+  <div class="chat-cabecera"><div><p class="etiqueta">Guía El Zótano</p><h2 id="chat-titulo">Te ayudamos a elegir</h2><p>Asistente automático</p></div><button id="chat-cerrar" type="button" aria-label="Cerrar asistente">✕</button></div>
+  <div id="chat-conversacion" class="chat-conversacion" role="log" aria-label="Conversación con el asistente" aria-live="polite"><div class="chat-mensaje chat-bot"><p>$saludo</p></div></div>
+  <div class="chat-opciones" id="chat-opciones"><button type="button" data-chat-mensaje="Ver modelos">Ver modelos</button><button type="button" data-chat-mensaje="Consultar alquiler">Alquiler</button><button type="button" data-chat-mensaje="Pedidos para grupos">Para mi agrupación</button><button type="button" data-chat-mensaje="Hablar con el negocio">Hablar con el negocio</button></div>
+  <form id="chat-formulario" class="chat-formulario"><label for="chat-mensaje">Tu pregunta</label><div><input id="chat-mensaje" name="mensaje" type="text" maxlength="500" required autocomplete="off" placeholder="Ej.: busco REF-021 para alquiler"><button class="boton" type="submit">Enviar</button></div></form>
+  <p class="chat-aviso" id="chat-estado" role="status"></p><p class="chat-aviso">Precios y disponibilidad: <a href="$whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp $telefono</a>. No se guardan las conversaciones.</p>
+</dialog>

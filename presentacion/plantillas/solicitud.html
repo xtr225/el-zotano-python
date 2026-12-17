@@ -1,0 +1,21 @@
+<section class="seccion">
+  <p class="etiqueta">Consulta de $nombre</p>
+  <h1>Tu mensaje está listo</h1>
+  $errores_registro
+  <p>Revisa los datos. Al continuar se abrirá el WhatsApp del negocio: <strong>$telefono</strong>.</p>
+  <p><label for="mensaje-cotizacion">Mensaje de la consulta</label></p>
+  <textarea id="mensaje-cotizacion" rows="13" readonly>$mensaje</textarea>
+  <div class="acciones">
+    <button class="boton" type="button" id="copiar-mensaje" hidden>Copiar mensaje</button>
+    <a class="boton" href="$whatsapp" target="_blank" rel="noopener noreferrer">Continuar en WhatsApp</a>
+  </div>
+  <p id="estado-copia" role="status" aria-live="polite"></p>
+  <noscript><p>Puedes seleccionar el texto del mensaje o descargarlo para conservarlo.</p></noscript>
+  <div class="acciones">
+    <form action="/cotizar/editar" method="post">$campos<button type="submit">Editar datos</button></form>
+    <form action="/cotizar/descargar" method="post">$campos<button type="submit">Descargar consulta (.txt)</button></form>
+    <a href="/catalogo#referencias">Seguir explorando</a>
+  </div>
+  <p>El mensaje todavía no se ha enviado. La disponibilidad, el precio y las condiciones se confirman con el negocio.</p>
+  $registro
+</section>

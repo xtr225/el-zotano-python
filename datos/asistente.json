@@ -1,0 +1,10 @@
+{
+  "saludo": "Hola, soy el asistente automático de El Zótano. Te ayudo a explorar modelos, preparar una cotización y conocer cómo coordinar tu pedido. ¿Qué necesitas?",
+  "preguntas": [
+    {"id":"medidas", "claves":["talla","tallas","medida","medidas","pecho","cintura","estatura"], "respuesta":"Las tallas se confirman por diseño. Prepara pecho, cintura, cadera y estatura en centímetros para cada participante. En la consulta puedes indicar cantidades por talla o escribir «por definir»."},
+    {"id":"grupo", "claves":["grupo","agrupacion","fraternidad","colegio","elenco","varios","participantes"], "respuesta":"Puedes reunir hasta 12 modelos en una consulta. Indica cantidades y tallas por modelo, el nombre de tu agrupación, la fecha y la ciudad. El negocio confirmará si puede atender el pedido."},
+    {"id":"entrega", "claves":["envio","envios","entrega","enviar","ciudad","delivery","juliaca"], "respuesta":"Puedes elegir recojo en tienda o consultar una entrega en tu ciudad. La cobertura, el costo y la coordinación se confirman con el negocio; no tenemos un envío automático contratado desde la web."},
+    {"id":"condiciones", "claves":["garantia","adelanto","pago","pagar","cancelacion","devolver","devolucion","reserva","reservar"], "respuesta":"La web prepara consultas; una reserva se acuerda directamente con el negocio. Antes de confirmar, consulta el precio total, cualquier adelanto o garantía, las piezas incluidas, los cambios y las condiciones de devolución."},
+    {"id":"proceso", "claves":["como funciona","como alquilar","pasos","proceso","como pedir"], "respuesta":"Primero elige modelos. Después indica tallas, cantidades, fechas y ciudad. Revisa la consulta y compártela por WhatsApp para confirmar precio y disponibilidad. Finalmente coordina las condiciones y la entrega con el negocio."}
+  ]
+}

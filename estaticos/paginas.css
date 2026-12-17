@@ -1,0 +1,65 @@
+/* Páginas públicas independientes, con navegación y orientación compartidas. */
+.nav-links a[aria-current] { color:var(--oro); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:8px; }
+.mi-cotizacion[aria-current] { background:#f0c93d18; border-color:var(--oro); }
+.migas { background:#0d1730; border-bottom:1px solid var(--borde); padding:12px 5%; }
+.migas ol { display:flex; flex-wrap:wrap; gap:6px 10px; list-style:none; padding:0; margin:0; font-size:.75rem; }
+.migas li + li::before { content:'›'; color:#8190ac; margin-right:10px; }
+.migas span { color:var(--suave); }
+.hero.hero-inicio { min-height:540px; padding-block:68px; }
+.accesos-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.acceso-card { display:flex; flex-direction:column; border:1px solid var(--borde); border-radius:var(--radio); overflow:hidden; color:var(--texto); background:#101b35; }
+.acceso-card:hover { border-color:var(--oro); text-decoration:none; }
+.acceso-card > img { width:100%; height:210px; object-fit:cover; object-position:center 30%; }
+.acceso-card:first-child > img { object-fit:contain; background:#080f23; }
+.acceso-card > div { padding:24px; display:flex; flex:1; flex-direction:column; }
+.acceso-card h3 { font-size:1.25rem; margin-block:10px 14px; }
+.acceso-card p { font-size:.85rem; }
+.acceso-card .etiqueta { font-size:.62rem; }
+.acceso-enlace { display:block; font-size:.85rem; font-weight:600; color:var(--oro); margin-top:auto; padding-top:8px; }
+.siguiente-paso { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; padding:32px; background:#14213b; border:1px solid var(--borde); border-radius:var(--radio); margin-block:40px; }
+.siguiente-paso > div { flex:1 1 300px; min-width:0; }
+.siguiente-paso h2 { font-size:1.4rem; }
+.siguiente-paso p { margin-bottom:0; font-size:.9rem; }
+.siguiente-paso .acciones { margin:0; }
+.enlaces-locales { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.enlaces-locales a { padding:8px 16px; font-size:.82rem; border:1px solid #877543; border-radius:30px; }
+.enlaces-centrados { justify-content:center; }
+.servicios-detalle { margin-top:32px; align-items:stretch; }
+.servicios-detalle .servicio-card { align-items:stretch; text-align:left; padding:28px; }
+.servicios-detalle .servicio-icono { margin-bottom:16px; }
+.servicios-detalle h2 { font-size:1.4rem; }
+.servicios-detalle h3 { font-size:.85rem; color:#ffe391; margin-bottom:4px; }
+.servicios-detalle ul { color:var(--suave); padding-left:20px; font-size:.82rem; margin-bottom:22px; }
+.servicios-detalle li { margin-block:8px; }
+.servicios-detalle .boton { margin-top:auto; }
+.filtro-galeria { display:flex; align-items:flex-end; flex-wrap:wrap; gap:16px; padding:22px; border:1px solid var(--borde); border-radius:12px; margin-bottom:24px; background:#101c39; }
+.filtro-galeria .campo { margin:0; flex:1 1 260px; }
+.filtro-galeria > a { padding-block:12px; font-size:.85rem; }
+.galeria-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.galeria-item { overflow:hidden; border:1px solid var(--borde); border-radius:var(--radio); background:#101a35; }
+.galeria-item > a { position:relative; display:block; background:#070e20; }
+.galeria-item img { height:430px; width:100%; object-fit:contain; }
+.galeria-item > div { padding:24px; }
+.galeria-item h2 { font-size:1.3rem; margin-bottom:10px; }
+.galeria-item p, .galeria-item > div > a { font-size:.85rem; }
+@media (max-width:850px) {
+  .accesos-grid { gap:16px; }
+  .acceso-card > div { padding:18px; }
+  .acceso-card h3 { font-size:1.1rem; }
+  .servicios-detalle { grid-template-columns:1fr; }
+  .servicios-detalle .servicio-card { min-height:0; }
+}
+@media (max-width:600px) {
+  .migas { padding-block:10px; }
+  .migas ol { font-size:.68rem; }
+  .hero.hero-inicio { min-height:500px; padding:54px 6%; }
+  .accesos-grid, .galeria-grid { grid-template-columns:1fr; }
+  .acceso-card > img { height:180px; }
+  .acceso-card > div { padding:22px; }
+  .siguiente-paso { padding:24px 20px; gap:18px; margin-block:28px; }
+  .siguiente-paso > div { flex-basis:100%; }
+  .galeria-item img { height:390px; }
+  .galeria-item > div { padding:20px; }
+  .filtro-galeria { padding:18px; }
+  .enlaces-locales a { font-size:.75rem; padding:8px 12px; }
+}

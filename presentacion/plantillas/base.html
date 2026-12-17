@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="$robots">
+  <title>$titulo · Bordados El Zótano</title>
+  <meta name="description" content="$descripcion">
+  <meta property="og:title" content="$titulo · Bordados El Zótano">
+  <meta property="og:description" content="$descripcion">
+  $metadatos
+  <meta name="theme-color" content="#0b132b">
+  <link rel="icon" href="/estaticos/img/brand/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/estaticos/fuentes/poppins.css">
+  <link rel="stylesheet" href="/estaticos/estilos.css">
+  <link rel="stylesheet" href="/estaticos/experiencia.css">
+  <link rel="stylesheet" href="/estaticos/paginas.css">
+  <script src="/estaticos/interacciones.js" defer></script>
+  <script src="/estaticos/experiencia.js" defer></script>
+  <script src="/estaticos/asistente.js" defer></script>
+</head>
+<body style="$tema">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado" id="encabezado">
+    <a class="marca" href="/" aria-label="Bordados El Zótano, inicio"><img src="/estaticos/img/brand/logo.svg" alt="Bordados El Zótano" width="240" height="70"></a>
+    <nav aria-label="Navegación principal" class="navegacion">
+      <ul class="nav-links" id="nav-links">
+        $navegacion
+      </ul>
+    </nav>
+    <div class="encabezado-acciones"><a class="mi-cotizacion" href="/cotizar" data-lista-cotizacion aria-label="Mi cotización"$actual_cotizacion>Mi cotización <span data-total-modelos hidden>0</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Abrir menú">$icono_menu</button></div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    $migas
+    $contenido
+  </main>
+  $chat
+  <footer class="pie">
+    <div class="pie-grid contenedor">
+      <div><a href="/" class="marca-pie"><img src="/estaticos/img/brand/logo.svg" alt="Bordados El Zótano" width="220" height="64" loading="lazy"></a><p>Tradición puneña y bordados que acompañan cada celebración.</p></div>
+      <div><h2>Explora</h2><a href="/servicios">Servicios</a><a href="/catalogo">Catálogo de trajes</a><a href="/danzas">Danzas de Puno</a><a href="/nosotros">Nosotros</a><a href="/galeria">Galería</a><a href="/contacto">Contacto y ubicación</a><a href="/preguntas">Preguntas frecuentes</a></div>
+      <div><h2>Te ayudamos</h2><a href="/asistente" data-abrir-chat>Preguntar al asistente</a><a href="/como-alquilar">Cómo alquilar y comprar</a><a href="/taller">Taller y bordados</a><a href="/cotizar?servicio=alquiler">Alquiler</a><a href="/cotizar?servicio=venta">Venta</a><a href="/cotizar?servicio=confeccion">Confección a medida</a><a href="/cotizar">Pedidos para fraternidades</a></div>
+      <div><h2>Conversemos</h2><p>$direccion</p><a href="$whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp: $telefono</a><a href="mailto:$email">$email</a><div class="redes">$redes</div></div>
+    </div>
+    <div class="pie-final">© $anio Bordados El Zótano · Puno, Perú · <a href="/admin">Acceso del personal</a></div>
+  </footer>
+  <dialog id="visor-imagen" aria-labelledby="visor-titulo">
+    <div class="visor-cabecera"><h2 id="visor-titulo">Fotografía del traje</h2><button id="cerrar-visor" type="button" aria-label="Cerrar fotografía">✕</button></div>
+    <img id="visor-foto" alt="">
+    <div class="visor-controles"><button id="visor-anterior" type="button" aria-label="Fotografía anterior">← Anterior</button><span id="visor-contador" aria-live="polite"></span><button id="visor-siguiente" type="button" aria-label="Fotografía siguiente">Siguiente →</button></div>
+  </dialog>
+</body>
+</html>

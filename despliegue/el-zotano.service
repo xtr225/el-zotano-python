@@ -1,0 +1,27 @@
+[Unit]
+Description=El Zotano - aplicacion Python WSGI
+After=network.target
+
+[Service]
+User=elzotano
+Group=www-data
+WorkingDirectory=/opt/el-zotano
+EnvironmentFile=/etc/el-zotano.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+RuntimeDirectory=el-zotano
+RuntimeDirectoryMode=0750
+StateDirectory=el-zotano
+StateDirectoryMode=0700
+UMask=0077
+ExecStartPre=/opt/el-zotano/.venv/bin/python despliegue/comprobar.py
+ExecStart=/opt/el-zotano/.venv/bin/gunicorn --config despliegue/gunicorn.conf.py wsgi:application
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/el-zotano /run/el-zotano
+
+[Install]
+WantedBy=multi-user.target
