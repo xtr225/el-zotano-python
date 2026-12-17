@@ -116,9 +116,11 @@ if (lienzo) {
     const escala = Math.min(window.devicePixelRatio || 1, 1.5);
     lienzo.width = ancho * escala;
     lienzo.height = alto * escala;
-    lienzo.style.width = `${ancho}px`;
-    lienzo.style.height = `${alto}px`;
     contexto.setTransform(escala, 0, 0, escala, 0, 0);
+    const apariencia = getComputedStyle(lienzo);
+    contexto.fillStyle = apariencia.getPropertyValue("--particula-color").trim();
+    contexto.shadowColor = apariencia.getPropertyValue("--particula-sombra").trim();
+    contexto.shadowBlur = parseFloat(apariencia.getPropertyValue("--particula-desenfoque"));
     particulas = Array.from({length: ancho < 600 ? 20 : 45}, () => ({x: Math.random() * ancho, y: Math.random() * alto, radio: .6 + Math.random() * 1.5, fase: Math.random() * 7, velocidad: .07 + Math.random() * .12}));
   };
   const puedeAnimar = () => visible && !document.hidden && !reducirMovimiento.matches;
@@ -128,9 +130,6 @@ if (lienzo) {
     particulas.forEach((p) => {
       p.y = (p.y - p.velocidad + alto) % alto;
       contexto.globalAlpha = .25 + .45 * (1 + Math.sin(tiempo / 1200 + p.fase)) / 2;
-      contexto.fillStyle = "#ffe69b";
-      contexto.shadowColor = "#fff1a6";
-      contexto.shadowBlur = 8;
       contexto.beginPath(); contexto.arc(p.x, p.y, p.radio, 0, Math.PI * 2); contexto.fill();
     });
     fotograma = requestAnimationFrame(dibujar);

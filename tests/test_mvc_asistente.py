@@ -115,7 +115,7 @@ class PruebasMVCAsistente(unittest.TestCase):
             lector=LectorEnlaces(); lector.feed(texto)
             self.assertEqual(len(lector.ids),len(set(lector.ids)),ruta)
             self.assertIn('chat-dialog',lector.ids)
-        for archivo in ('experiencia.js','asistente.js','experiencia.css'):
+        for archivo in ('experiencia.js','asistente.js','estilos.css'):
             self.assertEqual(self.solicitar('/estaticos/'+archivo)[0],200)
 
 

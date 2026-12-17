@@ -118,12 +118,18 @@ class ServidorTest(unittest.TestCase):
 
     def test_cada_danza_muestra_su_tema_sin_reclasificar_las_referencias(self):
         _, _, cuerpo = self.solicitar("/api/danzas")
+        css = self.solicitar("/estaticos/estilos.css")[2].decode("utf-8")
         for danza in json.loads(cuerpo)["danzas"]:
             with self.subTest(danza=danza["slug"]):
                 estado, _, respuesta = self.solicitar(f'/catalogo?danza={danza["slug"]}')
                 texto = respuesta.decode("utf-8")
                 self.assertEqual(estado, 200)
-                self.assertIn(f'--danza-principal:{danza["paleta"]["principal"]}', texto)
+                self.assertIn(f'danza-{danza["slug"]}', texto)
+                regla = re.search(r"\.danza-" + re.escape(danza["slug"]) + r"\s*\{([^}]+)\}", css)
+                self.assertIsNotNone(regla)
+                for nombre, color in danza["paleta"].items():
+                    self.assertRegex(regla.group(1), r"--danza-" + nombre + r":\s*" + re.escape(color))
+                self.assertNotIn('style=', texto)
                 self.assertIn(f'<h2 id="titulo-danza">{danza["nombre"]}</h2>', texto)
                 self.assertIn("Fuentes culturales", texto)
                 self.assertIn("Explora las fotografías del catálogo", texto)
@@ -144,6 +150,7 @@ class ServidorTest(unittest.TestCase):
             return sum(c * peso for c, peso in zip(lineales, (.2126, .7152, .0722)))
 
         _, _, cuerpo = self.solicitar("/api/danzas")
+        css = self.solicitar("/estaticos/estilos.css")[2].decode("utf-8")
         for danza in json.loads(cuerpo)["danzas"]:
             for uso in ("principal", "tinta"):
                 with self.subTest(danza=danza["slug"], uso=uso):
@@ -323,7 +330,7 @@ class ServidorTest(unittest.TestCase):
         self.assertTrue(self.solicitar(referencias[0]["imagen"])[2].startswith(b"RIFF"))
 
     def test_tipografia_local_y_licencia_disponibles(self):
-        estado, _, cuerpo = self.solicitar("/estaticos/fuentes/poppins.css")
+        estado, _, cuerpo = self.solicitar("/estaticos/estilos.css")
         self.assertEqual(estado, 200)
         fuentes = re.findall(r"url\((/estaticos/[^)]+)\)", cuerpo.decode("utf-8"))
         self.assertEqual(len(fuentes), 3)

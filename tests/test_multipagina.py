@@ -18,9 +18,13 @@ class Estructura(HTMLParser):
         self.activos = []
         self.main = False
         self.principal = False
+        self.hojas_estilo = []
+        self.estilos_incrustados = []
 
     def handle_starttag(self, tag, atributos):
         datos = dict(atributos)
+        if tag == "link" and datos.get("rel") == "stylesheet": self.hojas_estilo.append(datos.get("href"))
+        if tag == "style" or "style" in datos: self.estilos_incrustados.append(tag)
         if tag == 'h1': self.h1 += 1
         if tag == 'main': self.main = True
         if tag == 'nav' and datos.get('aria-label') == 'Navegación principal': self.principal = True
@@ -52,6 +56,22 @@ class MultipaginaTest(unittest.TestCase):
                 self.assertIn('aria-label="Ruta de navegación"', texto) if ruta != '/' else None
                 self.assertEqual(cabeceras['Cache-Control'], 'no-store')
                 self.assertEqual(self.solicitar(ruta, 'HEAD')[2], b'')
+
+    def test_todas_las_paginas_comparten_un_css_externo_sin_estilos_incrustados(self):
+        for ruta in (*self.paginas, "/admin", "/danzas?danza=diablada", "/catalogo?danza=morenada"):
+            with self.subTest(ruta=ruta):
+                estado, cabeceras, cuerpo = self.solicitar(ruta)
+                if estado in {302, 303}:
+                    estado, _, cuerpo = self.solicitar(cabeceras["Location"])
+                self.assertEqual(estado, 200)
+                estructura = Estructura()
+                estructura.feed(cuerpo.decode("utf-8"))
+                self.assertEqual(estructura.hojas_estilo, ["/estaticos/estilos.css"])
+                self.assertEqual(estructura.estilos_incrustados, [])
+        css = self.solicitar("/estaticos/estilos.css")[2].decode("utf-8")
+        self.assertNotIn("@import", css)
+        for ruta in ("/estaticos/admin.css", "/estaticos/experiencia.css", "/estaticos/paginas.css", "/estaticos/fuentes/poppins.css"):
+            self.assertEqual(self.solicitar(ruta)[0], 404)
 
     def test_menu_senala_pagina_o_seccion_activa(self):
         for ruta in ('/', '/catalogo', '/servicios', '/nosotros', '/galeria', '/contacto'):
@@ -96,7 +116,7 @@ class MultipaginaTest(unittest.TestCase):
 
     def test_danzas_en_pagina_propia_con_fuentes_y_sin_inventario_inventado(self):
         texto = self.solicitar('/danzas')[2].decode()
-        self.assertEqual(texto.count('class="danza-card"'), 8)
+        self.assertEqual(texto.count('class="danza-card '), 8)
         self.assertNotIn('<article class="tarjeta">', texto)
         self.assertIn('ni confirma trajes disponibles', texto)
         texto = self.solicitar('/danzas?danza=diablada')[2].decode()
@@ -104,7 +124,7 @@ class MultipaginaTest(unittest.TestCase):
         self.assertIn('Fuentes culturales', texto)
         self.assertIn('href="/catalogo#referencias"', texto)
         self.assertEqual(self.solicitar('/danzas?danza=no-existe')[0], 404)
-        self.assertNotIn('class="danza-card"', self.solicitar('/catalogo')[2].decode())
+        self.assertNotIn('class="danza-card ', self.solicitar('/catalogo')[2].decode())
 
     def test_publicacion_incluye_paginas_y_no_indexa_cotizacion_o_asistente(self):
         with patch.dict(APLICACION.publicacion.configuracion, {'url_publica':'https://ejemplo.test', 'indexar':True}):

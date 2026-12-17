@@ -10,9 +10,9 @@ from presentacion.navegacion import menu_principal, migas
 from servicios.cotizacion import borrador
 
 
-def tema_danza(danza: Danza) -> str:
-    """Variables CSS de presentación; Danza conserva solo datos culturales."""
-    return ';'.join(f'--danza-{nombre}:{color}' for nombre,color in danza.paleta.items())
+def clase_danza(danza: Danza) -> str:
+    """Selecciona la clase visual; sus reglas están en estaticos/estilos.css."""
+    return f'danza-{danza.slug}'
 
 class Renderizador:
 
@@ -56,7 +56,7 @@ class Renderizador:
         return self.plantilla('danzas.html', danzas=tarjetas, detalle=detalle)
 
     def pagina(self, titulo: str, contenido: str, danza: Danza | None=None, ruta: str='', descripcion: str='', imagen: str='/estaticos/img/hero/portada.webp') -> bytes:
-        tema = tema_danza(danza) if danza else ''
+        clase = clase_danza(danza) if danza else ''
         descripcion = descripcion or f'{titulo}. Bordados El Zótano en Puno: consulta trajes folclóricos, tallas, alquiler, venta y confección para tu agrupación.'
         publica = self.publicacion.url_publica()
         canonical = publica + ruta if publica and ruta else ''
@@ -68,19 +68,19 @@ class Renderizador:
         if publica and ruta == '/':
             datos = {'@context': 'https://schema.org', '@type': 'ClothingStore', 'name': 'Bordados El Zótano', 'url': publica, 'image': publica + imagen, 'telephone': '+' + self.contacto['whatsapp'], 'email': self.contacto['email'], 'openingHours': 'Mo-Sa 09:00-19:00', 'address': {'@type': 'PostalAddress', 'streetAddress': self.contacto['direccion'], 'addressLocality': 'Puno', 'addressCountry': 'PE'}, 'sameAs': [self.contacto[c] for c in ('facebook', 'instagram', 'tiktok')]}
             metadatos += '<script type="application/ld+json">' + json.dumps(datos, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
-        return self.plantilla('base.html', titulo=escape(titulo), contenido=contenido, tema=escape(tema), descripcion=escape(descripcion), metadatos=metadatos, robots='index, follow' if self.publicacion.indexable() and ruta and ruta not in {'/cotizar', '/asistente'} else 'noindex, nofollow', whatsapp=escape(enlace_whatsapp(self.contacto['whatsapp'])), telefono=escape(self.contacto['whatsapp_mostrar']), direccion=escape(self.contacto['direccion']), email=escape(self.contacto['email']), redes=self.redes_sociales(), anio=str(hoy_peru().year), icono_menu=self.icono('menu'), icono_whatsapp=self.icono('whatsapp'), chat=self.panel_chat(ruta), navegacion=menu_principal(ruta), migas=migas(ruta,titulo), actual_cotizacion=' aria-current="page"' if ruta == '/cotizar' else '').encode('utf-8')
+        return self.plantilla('base.html', titulo=escape(titulo), contenido=contenido, clase_danza=escape(clase), descripcion=escape(descripcion), metadatos=metadatos, robots='index, follow' if self.publicacion.indexable() and ruta and ruta not in {'/cotizar', '/asistente'} else 'noindex, nofollow', whatsapp=escape(enlace_whatsapp(self.contacto['whatsapp'])), telefono=escape(self.contacto['whatsapp_mostrar']), direccion=escape(self.contacto['direccion']), email=escape(self.contacto['email']), redes=self.redes_sociales(), anio=str(hoy_peru().year), icono_menu=self.icono('menu'), icono_whatsapp=self.icono('whatsapp'), chat=self.panel_chat(ruta), navegacion=menu_principal(ruta), migas=migas(ruta,titulo), actual_cotizacion=' aria-current="page"' if ruta == '/cotizar' else '').encode('utf-8')
 
     def muestras_paleta(self, danza: Danza) -> str:
-        muestras = ''.join((f'<span class="muestra" style="background:{danza.paleta[color]}" aria-hidden="true"></span>' for color in ('principal', 'secundario', 'detalle')))
+        muestras = ''.join((f'<span class="muestra muestra-{color}" aria-hidden="true"></span>' for color in ('principal', 'secundario', 'detalle')))
         return f'<div class="paleta">{muestras}<span>{escape(danza.paleta_nombre)}</span></div>'
 
     def tarjeta_danza(self, danza: Danza, seleccionada: bool=False, destino='/catalogo') -> str:
         actual = ' aria-current="true"' if seleccionada else ''
-        return f'<article class="danza-card" id="{danza.slug}" style="{escape(tema_danza(danza))}"><div class="cinta-danza" aria-hidden="true"></div><div class="danza-card-contenido"><p class="danza-subtitulo">{escape(danza.subtitulo)}</p><h3>{escape(danza.nombre)}</h3><p>{escape(danza.resumen)}</p>{self.muestras_paleta(danza)}<a class="enlace-danza" href="{escape(destino)}?danza={danza.slug}#coleccion"{actual}>Explorar {escape(danza.nombre)} <span aria-hidden="true">↗</span></a></div></article>'
+        return f'<article class="danza-card {escape(clase_danza(danza))}" id="{escape(danza.slug)}"><div class="cinta-danza" aria-hidden="true"></div><div class="danza-card-contenido"><p class="danza-subtitulo">{escape(danza.subtitulo)}</p><h3>{escape(danza.nombre)}</h3><p>{escape(danza.resumen)}</p>{self.muestras_paleta(danza)}<a class="enlace-danza" href="{escape(destino)}?danza={danza.slug}#coleccion"{actual}>Explorar {escape(danza.nombre)} <span aria-hidden="true">↗</span></a></div></article>'
 
     def detalle_danza(self, danza: Danza, enlace_catalogo='#referencias') -> str:
         fuentes = ''.join((f'''<li><a href="{escape(f['url'])}" target="_blank" rel="noopener noreferrer">{escape(f['titulo'])}</a></li>''' for f in danza.fuentes))
-        return f'<section class="detalle-danza" id="coleccion" style="{escape(tema_danza(danza))}" aria-labelledby="titulo-danza"><p class="danza-subtitulo">Conoce la danza</p><h2 id="titulo-danza">{escape(danza.nombre)}</h2><p>{escape(danza.detalle)}</p>{self.muestras_paleta(danza)}<p class="inspiracion">{escape(danza.inspiracion)}</p><details class="fuentes"><summary>Fuentes culturales</summary><ul>{fuentes}</ul></details><div class="coleccion-pendiente"><strong>Encuentra tu próxima presentación</strong><p>Explora las fotografías del catálogo y consulta por el diseño que te interesa.</p><a href="{escape(enlace_catalogo)}">Ver los trajes</a></div></section>'
+        return f'<section class="detalle-danza {escape(clase_danza(danza))}" id="coleccion" aria-labelledby="titulo-danza"><p class="danza-subtitulo">Conoce la danza</p><h2 id="titulo-danza">{escape(danza.nombre)}</h2><p>{escape(danza.detalle)}</p>{self.muestras_paleta(danza)}<p class="inspiracion">{escape(danza.inspiracion)}</p><details class="fuentes"><summary>Fuentes culturales</summary><ul>{fuentes}</ul></details><div class="coleccion-pendiente"><strong>Encuentra tu próxima presentación</strong><p>Explora las fotografías del catálogo y consulta por el diseño que te interesa.</p><a href="{escape(enlace_catalogo)}">Ver los trajes</a></div></section>'
 
     def tarjeta(self, referencia) -> str:
         nombre = escape(referencia.nombre)
